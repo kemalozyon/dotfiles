@@ -116,6 +116,8 @@ return {
   -- Space uc ile aç/kapa.
   {
     "sphamba/smear-cursor.nvim",
+    -- Kapalı: imleç animasyonunu Ghostty shader'ı yapıyor, ikisi üst üste binince imleç bozuk görünüyor
+    enabled = false,
     event = "VeryLazy",
     opts = {
       -- İzi "Symbols for Legacy Computing" blok karakterleriyle çiz. Ghostty bunları

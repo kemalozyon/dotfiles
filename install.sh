@@ -68,6 +68,7 @@ echo "==> Terminal and editor"
 link "$DOTFILES/ghostty"                "$HOME/.config/ghostty"
 link "$DOTFILES/nvim"                   "$HOME/.config/nvim"
 link "$DOTFILES/starship/starship.toml" "$HOME/.config/starship.toml"
+link "$DOTFILES/tmux/tmux.conf"         "$HOME/.tmux.conf"
 
 echo "==> Git"
 link "$DOTFILES/git/.gitconfig" "$HOME/.gitconfig"

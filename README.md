@@ -1,6 +1,6 @@
 # dotfiles
 
-My macOS setup: zsh + powerlevel10k, Ghostty, Neovim, Starship, git, and Claude Code (three profiles).
+My macOS setup: zsh + powerlevel10k, Ghostty, tmux, Neovim, Starship, git, and Claude Code (three profiles).
 Everything is symlinked from this repo into `$HOME`, so editing a config edits the repo.
 
 | Path in repo | Linked to |
@@ -8,6 +8,7 @@ Everything is symlinked from this repo into `$HOME`, so editing a config edits t
 | `zsh/.zshrc`, `zsh/.p10k.zsh` | `~/.zshrc`, `~/.p10k.zsh` |
 | `ghostty/` (config, wallpaper, cursor shader) | `~/.config/ghostty` |
 | `nvim/` (lazy.nvim, Neovim 0.11+) | `~/.config/nvim` |
+| `tmux/tmux.conf` (prefix Ctrl-a, Ctrl-h/j/k/l shared with nvim) | `~/.tmux.conf` |
 | `starship/starship.toml` | `~/.config/starship.toml` (installed, not active: p10k owns the prompt) |
 | `git/.gitconfig`, `git/ignore` | `~/.gitconfig`, `~/.config/git/ignore` |
 | `claude/shared/` (status line, themes, rules) | `~/.claude`, `~/.claude-personal` |

@@ -22,10 +22,11 @@ foreground = #dfe5ff
 # Kenarları net manzara, yazı alanının arkası buzlu cam (bulanık + karartılmış).
 # fit = stretch: resim her pencere boyutunda tam oturur, cam çerçeve pencereyle orantılı küçülür.
 # padding (aşağıda) çerçeve kenarından büyük tutuldu; yazı her boyutta panelin içinde kalır.
-# Diğer seçenek: ~/WallPapers/ghosty_cerceve_vadi.jpg
+# Göreli yol: config ile aynı klasör (dotfiles/ghostty). Diğerleri: wallpaper.jpg (dağ), wallpaper_koyu.jpg
 # wallpaper_koyu.jpg = wallpaper.jpg'nin cam paneli %55 koyulaştırılmış hali (kenarlar aynı).
 # Bulanık zeminin açık/turuncu lekeleri yazıyı yutuyordu. Eskisine dönmek için: wallpaper.jpg
-background-image = ~/.config/ghostty/wallpaper_koyu.jpg
+# Gezgin resimleri 14" MacBook Pro ekranına göre: cam panel çentiğin altından başlıyor.
+background-image = wallpaper_neural.jpg
 background-image-fit = stretch
 background-image-position = center
 background-image-opacity = 1.0
@@ -33,12 +34,14 @@ background-opacity = 1.0
 unfocused-split-opacity = 0.7
 
 # ── Pencere ─────────────────────────────────
-window-padding-x = 56
-window-padding-y = 48
-window-padding-balance = true
+window-padding-x = 40
+# üst,alt: üstte çentik + panel kenarı + tmux çubuğu için daha belirgin boşluk (toplam 124 korunarak kaydırıldı)
+window-padding-y = 54,60
+window-padding-balance = false
 window-save-state = always
 window-inherit-working-directory = true
 macos-titlebar-style = transparent
+# true: animasyonsuz tam ekran; çentik payı resmin içinde ayrıldı (padded-notch saydam şerit bırakıyordu)
 macos-non-native-fullscreen = true
 macos-option-as-alt = true
 
@@ -46,6 +49,7 @@ macos-option-as-alt = true
 cursor-style = block
 cursor-style-blink = false
 cursor-click-to-move = true
+custom-shader = shaders/cursor-warp.glsl
 
 # ── Scrollback (bayt) ───────────────────────
 scrollback-limit = 104857600
