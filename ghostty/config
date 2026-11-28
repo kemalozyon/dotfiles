@@ -6,7 +6,7 @@ theme = TokyoNight Night
 
 # Nerd Font şart: p10k, nvim ikonları ve Claude Code durum satırı bu glifleri kullanıyor.
 font-family = ComicShannsMono Nerd Font
-font-size = 18
+font-size = 19
 font-thicken = true
 font-feature = calt
 font-feature = liga
@@ -23,7 +23,9 @@ foreground = #dfe5ff
 # fit = stretch: resim her pencere boyutunda tam oturur, cam çerçeve pencereyle orantılı küçülür.
 # padding (aşağıda) çerçeve kenarından büyük tutuldu; yazı her boyutta panelin içinde kalır.
 # Diğer seçenek: ~/WallPapers/ghosty_cerceve_vadi.jpg
-background-image = ~/.config/ghostty/wallpaper.jpg
+# wallpaper_koyu.jpg = wallpaper.jpg'nin cam paneli %55 koyulaştırılmış hali (kenarlar aynı).
+# Bulanık zeminin açık/turuncu lekeleri yazıyı yutuyordu. Eskisine dönmek için: wallpaper.jpg
+background-image = ~/.config/ghostty/wallpaper_koyu.jpg
 background-image-fit = stretch
 background-image-position = center
 background-image-opacity = 1.0
