@@ -1,0 +1,373 @@
+# ╭────────────────────────────────────────────╮
+# │   ✺  T R O P I C A L   C A N D Y  ✺        │
+# │      aqua · coral · sunshine · mint        │
+# ╰────────────────────────────────────────────╯
+#
+# Layout follows starship's tokyo-night preset: one line of rounded powerline
+# pills, prompt character on the line below.
+#
+# The rail is deliberately thin. Every pill has to answer "where am I / what am
+# I using" — not "which patch release" and not "what happened", which is why the
+# language pills carry no version numbers and why duration and exit status live
+# in the RIGHT prompt, where they stay invisible unless a command was slow or
+# actually failed. A prompt that reports on every keystroke stops being read.
+#
+# TRANSIENT PROMPT — once a line is accepted the whole three-line prompt
+# collapses to `directory ❯ command`. The content
+# lives in [profiles] at the bottom of this file; the mechanism cannot: starship's
+# zsh init has no enable_transience (fish/powershell/cmd only), so the redraw is
+# a zle widget in ~/.zshrc right below `eval "$(starship init zsh)"`. Editing the
+# profiles here changes the collapsed line; deleting that zshrc block turns the
+# whole feature off.
+#
+# The left rail is ONE bar: a single slate background from cap to cap, segments
+# divided by a thin  in haze and told apart by FOREGROUND colour rather than by
+# background.
+#
+# That structure is what makes merging them safe. A classic powerline chain needs
+# every transition arrow to know the NEXT VISIBLE segment's background colour,
+# which starship cannot know -- and with git, venv, docker, k8s, jobs and battery
+# all optional, any per-segment background scheme breaks or leaves empty stub
+# pills on some combination. Here nothing needs to know anything:
+#
+#   * the two caps are literals in `format`, so they render exactly once no
+#     matter what sits between them;
+#   * every OPTIONAL module carries its own LEADING separator, so an absent
+#     module takes its divider with it and never leaves one dangling;
+#   * os and directory always render, so the bar can never collapse into a bare
+#     pair of caps.
+#
+# The right prompt keeps self-contained chips instead: both of its modules are
+# optional, so literal caps over there would draw an empty blob on every
+# ordinary command.
+#
+# The   caps need a Nerd Font (JetBrainsMono NF / ComicShannsMono NF).
+#
+# All glyphs here are Material Design (U+F0000+). Nerd Font icons in the BMP
+# private-use block (U+E000-U+F8FF) do not survive being written to this file
+# and silently become empty strings — that is how the os pill ended up blank.
+
+format = "$directory$git_branch$git_status$character"
+
+# Only ACTIVE environments get a pill. A directory containing package.json is
+# not news -- you know what project you opened. An activated venv or conda env
+# IS news: it silently redirects which interpreter runs and where pip installs,
+# and it survives cd, so the directory alone cannot tell you it is on.
+#
+# Parked, configs kept below so re-enabling is a one-token edit in the format
+# above: $nodejs $bun $golang $rust $java $lua $ruby $swift (file detection
+# only, no active state to report), $package (duplicates them), $git_metrics
+# (+x/-y duplicates git_status's modified count).
+
+# Duration and status are right-aligned, so they never push the left rail around
+# and they read as "what just happened" rather than "where I am". Both are silent
+# in the ordinary case — see their sections below.
+right_format = ""
+
+add_newline = false
+palette = "tropical"
+
+# ─────────────────────────────────────────────
+# Palette — Tropical Candy
+# ─────────────────────────────────────────────
+#
+# Chip backgrounds descend light -> dark so the eye reads left to right:
+# aqua -> coral -> slate -> abyss -> trench. The ground is neutral blue-slate
+# with no purple cast, so the warm accents (coral, tangerine, sunshine) stay
+# warm instead of going muddy. Hexes are shared with ~/.tmux.conf so the
+# prompt and the status bar are one system.
+
+[palettes.tropical]
+ink       = "#0b1220"  # text on the bright chips
+aqua      = "#22d3ee"  # os chip
+coral     = "#fb7185"  # directory chip
+slate     = "#1e293b"  # git chip
+abyss     = "#172033"  # language / infra chips
+trench    = "#121a2b"  # jobs, duration
+
+rose      = "#fda4af"  # soft coral
+cherry    = "#f43f5e"  # alert red
+tangerine = "#fb923c"  # warm orange
+sunshine  = "#fcd34d"  # golden yellow
+lime      = "#a3e635"  # bright green-yellow
+mint      = "#4ade80"  # fresh green
+turquoise = "#2dd4bf"  # blue-green
+sky       = "#38bdf8"  # bright blue
+cream     = "#fef3c7"  # warm off-white
+haze      = "#64748b"  # dim slate
+
+
+# ─────────────────────────────────────────────
+# OS
+# ─────────────────────────────────────────────
+
+# First segment of the bar, so no leading separator. os.symbols carry no
+# trailing space of their own, hence the single leading pad here -- the
+# separator of the segment that follows supplies the gap on the right.
+[os]
+disabled = false
+format = "[ $symbol](fg:aqua bg:slate)"
+
+[os.symbols]
+Macos = "󰀵"
+Linux = "󰌽"
+Windows = "󰖳"
+
+# ─────────────────────────────────────────────
+# Directory
+# ─────────────────────────────────────────────
+
+# No leading separator here: the one before the directory lives in `format`
+# as a literal, because os and directory both always render. Keeping it out
+# of the module is what lets the transient profile reuse $directory alone.
+[directory]
+format = "[$path](bold coral)[$read_only](bold cherry) "
+
+# repo_root_format is ONLY consulted when repo_root_style is also set. Without
+# that key starship silently falls back to `format`, which prepends
+# truncation_symbol to a repo-truncated path — you get "…/proj" sitting at the
+# repo root with nothing actually truncated. $repo_root carries no such prefix.
+repo_root_style = "bold coral"
+repo_root_format = "[$repo_root]($repo_root_style)[$path](bold coral)[$read_only](bold cherry) "
+truncation_length = 3
+truncate_to_repo = true
+truncation_symbol = "…/"
+home_symbol = "󰋜 ~"
+read_only = " 󰌾"
+
+[directory.substitutions]
+"Documents" = "󰈙 Documents"
+"Downloads" = "󰇚 Downloads"
+"Music"     = "󰝚 Music"
+"Pictures"  = "󰋩 Pictures"
+"Developer" = "󰲋 Developer"
+"Desktop"   = "󰍹 Desktop"
+".config"   = "󰒓 config"
+
+# ─────────────────────────────────────────────
+# Git — branch opens the chip, git_status closes it
+# ─────────────────────────────────────────────
+#
+# git_status is the closer because it is the only git module guaranteed to
+# render everywhere inside a repo (up_to_date covers the clean case). Putting
+# the closing cap in git_state would drop it on a clean tree and leave the
+# chip hanging open.
+
+[git_branch]
+symbol = ""
+format = "[$branch](bold rose) "
+
+[git_state]
+format = "[ \\($state( $progress_current/$progress_total)\\)](fg:tangerine bg:slate)"
+rebase = "󰑖 REBASE"
+merge  = "󰽜 MERGE"
+revert = "󰕌 REVERT"
+cherry_pick = "󰔶 PICK"
+bisect = "󰃤 BISECT"
+am = "󰊤 AM"
+am_or_rebase = "󰊤 AM/REBASE"
+
+[git_status]
+format = "[$all_status$ahead_behind](bold sunshine) "
+
+conflicted = "=${count} "
+ahead      = "⇡${count} "
+behind     = "⇣${count} "
+diverged   = "⇕⇡${ahead_count}⇣${behind_count} "
+up_to_date = ""
+untracked  = "?${count} "
+modified   = "!${count} "
+staged     = "+${count} "
+renamed    = "»${count} "
+deleted    = "✘${count} "
+stashed    = "*${count} "
+
+# git_metrics gets its own chip rather than living inside the git one: it
+# renders nothing when the worktree has no line changes, and git_status already
+# drew the closing cap by then — folding it in would leave the chip hanging open
+# on a clean tree.
+
+[git_metrics]
+disabled = false
+# The +/- signs are format literals, not part of $added/$deleted — without
+# them "181 added, 1 deleted" renders as the single number 1811. The whole chip
+# is one optional group so it vanishes on a clean tree instead of leaving an
+# empty stub: only_nonzero_diffs blanks both variables, collapsing the group.
+format = "([ ](fg:haze bg:slate)([ +$added]($added_style))([ -$deleted]($deleted_style)))"
+added_style = "bold mint bg:slate"
+deleted_style = "bold cherry bg:slate"
+
+# ─────────────────────────────────────────────
+# Languages / environments — one pill each, so any subset renders cleanly
+# ─────────────────────────────────────────────
+#
+# Icon only, no $version. The useful signal is "this is a node project", which
+# the icon already carries; the exact patch release is a `node -v` away and was
+# the single biggest source of clutter on the rail. Add $version back to any one
+# pill if that particular toolchain's version genuinely matters day to day.
+
+# conda before the language pills: it frames which interpreter the python pill
+# is even talking about. ignore_base keeps the permanently-active base env out.
+[conda]
+symbol = "󰂓 "
+format = "[ ](fg:haze bg:slate)[ $symbol$environment](fg:lime bg:slate)"
+ignore_base = true
+
+[nodejs]
+symbol = "󰎙 "
+format = "[ ](fg:haze bg:slate)[ $symbol](fg:mint bg:slate)"
+detect_files = ["package.json", ".node-version", ".nvmrc"]
+
+[bun]
+symbol = "󰛦 "
+format = "[ ](fg:haze bg:slate)[ $symbol](fg:rose bg:slate)"
+
+# Venv indicator, not a python indicator. Every detect_* list is deliberately
+# EMPTY so the pill has exactly one trigger left -- VIRTUAL_ENV -- and .py files
+# alone never summon it. Version is not shown for the same reason: what matters
+# is which environment is answering, not which patch release.
+[python]
+symbol = "󰌠 "
+format = "[ ](fg:haze bg:slate)[ $symbol$virtualenv](fg:mint bg:slate)"
+detect_extensions = []
+detect_files = []
+detect_folders = []
+detect_env_vars = ["VIRTUAL_ENV"]
+
+[golang]
+symbol = "󰟓 "
+format = "[ ](fg:haze bg:slate)[ $symbol](fg:turquoise bg:slate)"
+
+[rust]
+symbol = "󱘗 "
+format = "[ ](fg:haze bg:slate)[ $symbol](fg:tangerine bg:slate)"
+
+[java]
+symbol = "󰬷 "
+format = "[ ](fg:haze bg:slate)[ $symbol](fg:cherry bg:slate)"
+
+[lua]
+symbol = "󰢱 "
+format = "[ ](fg:haze bg:slate)[ $symbol](fg:sky bg:slate)"
+
+[ruby]
+symbol = "󰴭 "
+format = "[ ](fg:haze bg:slate)[ $symbol](fg:cherry bg:slate)"
+
+[swift]
+symbol = "󰛥 "
+format = "[ ](fg:haze bg:slate)[ $symbol](fg:tangerine bg:slate)"
+
+# ─────────────────────────────────────────────
+# Infra
+# ─────────────────────────────────────────────
+
+[docker_context]
+symbol = "󰡨 "
+format = "[ ](fg:haze bg:slate)[ $symbol$context](fg:sky bg:slate)"
+only_with_files = true
+
+[kubernetes]
+disabled = false
+symbol = "󱃾 "
+format = "[ ](fg:haze bg:slate)[ $symbol$context( \\($namespace\\))](fg:cream bg:slate)"
+detect_files = ["k8s.yaml", "kustomization.yaml", "skaffold.yaml", "Chart.yaml"]
+detect_folders = ["k8s", "kubernetes", ".helm"]
+
+[package]
+symbol = "󰏗 "
+format = "[ ](fg:haze bg:slate)[ $symbol$version](fg:aqua bg:slate)"
+
+# ─────────────────────────────────────────────
+# Jobs / duration
+# ─────────────────────────────────────────────
+
+[jobs]
+symbol = "󰜎 "
+format = "[ ](fg:haze bg:slate)[ $symbol$number](fg:coral bg:slate)"
+number_threshold = 1
+symbol_threshold = 1
+
+# 2s threshold: the pill is a "that took a while" notice, not a stopwatch on
+# every keystroke. Milliseconds stay off — nothing under the threshold renders,
+# so the sub-second "0s" problem cannot arise, and 42s beats 42s130ms.
+[cmd_duration]
+min_time = 2000
+format = " [](fg:trench)[ 󱦟 $duration ](fg:sunshine bg:trench)[](fg:trench)"
+
+# Battery is silent above 25% — it exists to warn, not to report.
+[battery]
+format = "[ ](fg:haze bg:slate)[ $symbol$percentage]($style)"
+
+[[battery.display]]
+threshold = 25
+style = "bold cherry bg:slate"
+discharging_symbol = "󰂃 "
+
+# ─────────────────────────────────────────────
+# Right prompt — exit status
+# ─────────────────────────────────────────────
+#
+# Failures only. The module has no "hide on success" switch, so the whole chip
+# is wrapped in one optional group and success_symbol is emptied: on exit 0 every
+# variable inside the group renders empty and the group — caps included —
+# collapses to nothing.
+#
+# That is also why the code shows as a word rather than a number: $status always
+# holds "0" on success, which would keep the group alive, so the format uses the
+# mapped variables instead. They read ERROR / USAGE / NOPERM / NOTFOUND / INT /
+# KILL for the common codes and fall back to the raw number for the rest.
+# map_symbol stays FALSE — turning it on would replace the cherry glyph below
+# with starship's default emoji (🔍, 🧱).
+
+[status]
+disabled = false
+recognize_signal_code = true
+map_symbol = false
+success_symbol = ""
+format = "( [](fg:trench)[ $symbol$common_meaning$signal_name$maybe_int ](fg:cream bg:trench)[](fg:trench))"
+symbol = "[󰅖 ](bold cherry bg:trench)"
+
+# ─────────────────────────────────────────────
+# Prompt character
+# ─────────────────────────────────────────────
+
+[character]
+success_symbol = "[❯](bold mint)"
+error_symbol = "[❯](bold cherry)"
+vimcmd_symbol = "[❮](bold turquoise)"
+
+# ─────────────────────────────────────────────
+# Transient prompt
+# ─────────────────────────────────────────────
+#
+# [profiles] entries are alternate top-level format strings, rendered by
+# `starship prompt --profile <name>`. The zle widget in ~/.zshrc swaps PROMPT to
+# one of these just before the line is accepted, so scrollback keeps a one-line
+# record instead of the full three-line prompt.
+#
+# Profiles SHARE the module configuration above — the collapsed directory is the
+# same coral pill with the same truncation as the live prompt, which is the point:
+# one source of truth, and no extra process to render it.
+#
+# The collapsed line keeps nothing on the right. The duration on screen when
+# Enter is pressed still belongs to the PREVIOUS command, so freezing it into
+# scrollback would file every timing one line too low — and a clock there was
+# just one more column to read past.
+#
+# transient_err is picked by the widget when the previous command failed, so a
+# failure leaves a visible mark in history while successful lines stay bare.
+
+[profiles]
+transient = "[](fg:slate)$directory[ ](bg:slate)[](fg:slate) $character"
+transient_err = "[](fg:slate)$directory[ ](bg:slate)[](fg:slate)$status $character"
+
+# ─────────────────────────────────────────────
+# Disabled
+# ─────────────────────────────────────────────
+
+[username]
+disabled = true
+
+[hostname]
+disabled = true

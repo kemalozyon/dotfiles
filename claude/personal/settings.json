@@ -1,0 +1,27 @@
+{
+  "model": "opus",
+  "statusLine": {
+    "type": "command",
+    "command": "bash \"$HOME/.claude-personal/statusline-command.sh\""
+  },
+  "enabledPlugins": {
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "family-migration-story@family-migration-story": true
+  },
+  "extraKnownMarketplaces": {
+    "family-migration-story": {
+      "source": {
+        "source": "github",
+        "repo": "f/family-migration-story"
+      }
+    }
+  },
+  "effortLevel": "high",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "xhigh"
+    }
+  },
+  "tui": "fullscreen",
+  "theme": "custom:dracula"
+}

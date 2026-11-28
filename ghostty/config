@@ -1,0 +1,76 @@
+# Kemal'in Ghostty config'i (~/.config/ghostty/config)
+# Değişiklikten sonra: Cmd+R (reload_config)
+
+# ── Görünüm ─────────────────────────────────
+theme = TokyoNight Night
+
+# Nerd Font şart: p10k, nvim ikonları ve Claude Code durum satırı bu glifleri kullanıyor.
+font-family = ComicShannsMono Nerd Font
+font-size = 18
+font-thicken = true
+font-feature = calt
+font-feature = liga
+adjust-cell-height = 8%
+
+# Okunurluk: yazı ile arka plan arasında en az bu kadar kontrast olsun (WCAG oranı, 1–21).
+# Soluk renkleri (yorum satırları, gri yazılar) otomatik açar; nvim dahil her şeye uygulanır.
+minimum-contrast = 3
+# Normal yazı rengini Tokyonight'ınkinden bir tık parlak yap
+foreground = #dfe5ff
+
+# ── Arka plan ───────────────────────────────
+# Kenarları net manzara, yazı alanının arkası buzlu cam (bulanık + karartılmış).
+# fit = stretch: resim her pencere boyutunda tam oturur, cam çerçeve pencereyle orantılı küçülür.
+# padding (aşağıda) çerçeve kenarından büyük tutuldu; yazı her boyutta panelin içinde kalır.
+# Diğer seçenek: ~/WallPapers/ghosty_cerceve_vadi.jpg
+background-image = ~/.config/ghostty/wallpaper.jpg
+background-image-fit = stretch
+background-image-position = center
+background-image-opacity = 1.0
+background-opacity = 1.0
+unfocused-split-opacity = 0.7
+
+# ── Pencere ─────────────────────────────────
+window-padding-x = 56
+window-padding-y = 48
+window-padding-balance = true
+window-save-state = always
+window-inherit-working-directory = true
+macos-titlebar-style = transparent
+macos-non-native-fullscreen = true
+macos-option-as-alt = true
+
+# ── İmleç ───────────────────────────────────
+cursor-style = block
+cursor-style-blink = false
+cursor-click-to-move = true
+
+# ── Scrollback (bayt) ───────────────────────
+scrollback-limit = 104857600
+
+# ── Kabuk ve davranış ───────────────────────
+shell-integration-features = no-cursor,sudo,no-title
+copy-on-select = clipboard
+mouse-hide-while-typing = true
+confirm-close-surface = true
+quit-after-last-window-closed = false
+# Eski config'te önce true sonra false yazıyordu; geçerli olan false'tu, öyle bıraktım.
+clipboard-paste-protection = false
+
+# ── Kısayollar ──────────────────────────────
+keybind = cmd+r=reload_config
+keybind = cmd+enter=toggle_fullscreen
+
+# Ghostty split'leri (tmux kullandığın için çoğunlukla tmux'unkiler yeterli)
+keybind = cmd+d=new_split:right
+keybind = cmd+shift+d=new_split:down
+keybind = cmd+[=goto_split:previous
+keybind = cmd+]=goto_split:next
+keybind = cmd+shift+enter=toggle_split_zoom
+
+keybind = cmd+equal=increase_font_size:1
+keybind = cmd+minus=decrease_font_size:1
+keybind = cmd+zero=reset_font_size
+keybind = cmd+k=clear_screen
+keybind = cmd+up=jump_to_prompt:-1
+keybind = cmd+down=jump_to_prompt:1

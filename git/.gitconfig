@@ -1,0 +1,15 @@
+# Name and email live in ~/.gitconfig.local (untracked here, kept in the private
+# overlay repo). On a machine without it, create one:
+#   git config --file ~/.gitconfig.local user.name  "Your Name"
+#   git config --file ~/.gitconfig.local user.email "you@example.com"
+[include]
+	path = ~/.gitconfig.local
+[core]
+	editor = nano
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+[init]
+	defaultBranch = main
