@@ -22,6 +22,9 @@ opt.linebreak = true          -- wrap açılınca kelimeyi ortadan bölmesin
 opt.termguicolors = true
 opt.signcolumn = "yes"
 opt.cursorline = true
+-- İmleç her modda blok (varsayılanda insert'te ince çizgi, replace'te alt çizgiydi).
+-- Terminal modu varsayılan haliyle kaldı.
+opt.guicursor = "a:block,t:block-blinkon500-blinkoff500-TermCursor"
 opt.scrolloff = 8
 opt.sidescrolloff = 8
 opt.showmode = false            -- mod zaten lualine'da

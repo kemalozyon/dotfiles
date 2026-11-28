@@ -122,6 +122,8 @@ return {
       -- fonttan bağımsız kendisi çiziyor (tmux da utf8proc ile genişliklerini doğru
       -- biliyor). İz daha pürüzsüz olur ve şeffaf zeminde altında gölge kalmaz.
       legacy_computing_symbols_support = true,
+      -- İmleç insert modda da blok (options.lua'daki guicursor); iz de blok şeklinde olsun.
+      vertical_bar_cursor_insert_mode = false,
     },
     config = function(_, opts)
       local smear = require("smear_cursor")
